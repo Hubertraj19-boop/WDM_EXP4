@@ -13,15 +13,23 @@
 3) Segment Visitors by iterating through the dictionary and filter the visitors into respective age groups.
 4) Visualize the result using matplotlib.
 
-### Program:
+### Program 1:
 ```python
-# Visitor segmentation based on characteristics
-# read the data
-/*WRITE YOUR CODE HERE
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
 
-# Perform segmentation based on characteristics (e.g., age groups)
-/*WRITE YOUR CODE HERE
+df=pd.read_csv('/content/clustervisitor.csv')
 
+cluster={'Young':(df['Age']<=30),'Middle':((df['Age'])>30 & (df['Age']<=50)),'Old':(df['Age']>50)}
+count=[]
+for group,condition in cluster.items():
+  visitors=df[condition]
+  count.append(len(visitors))
+  print(f"The Visitors on {group} are")
+  print(visitors)
+  print("count =",len(visitors))
 ```
 ### Output:
 <img width="1042" height="822" alt="image" src="https://github.com/user-attachments/assets/144cde5e-4bec-4ed7-8bde-169e9fc583bf" />
@@ -30,22 +38,14 @@
 
 ### Visualization:
 ```python
-# Create a list to store counts of visitors in each age group
-/*WRITE YOUR CODE HERE
-
-# Count visitors in each age group
-/*WRITE YOUR CODE HERE
-    
-# Define age group labels and plot a bar chart
-/*WRITE YOUR CODE HERE
-
 plt.figure(figsize=(8, 6))
-plt.bar(age_group_labels, visitor_counts, color='skyblue')
+plt.bar(['Young','Middle','Old'], count, color='skyblue')
 plt.xlabel('Age Groups')
 plt.ylabel('Number of Visitors')
 plt.title('Visitor Distribution Across Age Groups')
 plt.show()
 ```
+
 ### Output:
 <img width="1043" height="575" alt="image" src="https://github.com/user-attachments/assets/152b4ad0-4dcf-40a8-a0dc-523e732d5a30" />
 
